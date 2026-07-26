@@ -1,0 +1,81 @@
+.consent-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.consent-card {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 600px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.consent-card h1 {
+  font-size: 28px;
+  margin-bottom: 24px;
+  color: #111827;
+}
+
+.consent-body {
+  max-height: 400px;
+  overflow-y: auto;
+  margin-bottom: 24px;
+  padding: 0 0 12px 0;
+}
+
+.consent-body h3 {
+  font-size: 16px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: #374151;
+  font-weight: 600;
+}
+
+.consent-body p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.consent-actions {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.consent-actions button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.text-sm {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Scrollbar styling */
+.consent-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.consent-body::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.consent-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.consent-body::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

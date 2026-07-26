@@ -1,0 +1,123 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         REELPULSE - QUICK REFERENCE                          ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STARTUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  npm install          → Install dependencies (first time only)
+  npm run dev          → Start dev server (backend + frontend)
+  npm run build        → Build React for production
+  npm start            → Start production server
+
+  Frontend: http://localhost:5173 (dev) or http://localhost:3000 (prod)
+  Backend:  http://localhost:3000
+
+  Login: demo / demo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WORKFLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. RESEARCHER CREATES STUDY
+   • Log in → + New Study
+   • Name: "My Study"
+   • Paste YouTube Shorts URLs (one per line):
+     https://youtube.com/shorts/VIDEO1
+     https://youtube.com/shorts/VIDEO2 ad    ← adds " ad" to tag as ad
+   • Optional: Add Typeform survey URL
+   • Click Create Study
+
+2. SHARE WITH PARTICIPANTS
+   • Copy participant link
+   • Send to friends/colleagues
+   • They accept consent → watch videos → auto-redirects to survey (if set)
+
+3. COLLECT DATA
+   • Click Study → click "⬇️ Export Data"
+   • Gets JSON with all sessions + events + survey responses
+
+4. ANALYZE
+   • Open in Excel, R, Python, etc.
+   • Use ANALYSIS_EXAMPLE.py for quick stats
+   • Calculate retention, ad vs. organic, drop-off, etc.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DATA CAPTURED (PER VIDEO)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  dwellMs            → Total time on video (entry to exit) in ms
+  watchedMs          → Actual play time (excluding pauses)
+  maxPctWatched      → Highest % of video reached (0-100)
+  playCount          → How many times user hit play
+  pauseCount         → How many times user paused
+  replayCount        → How many times user looped back to 0%
+  muteToggleCount    → Mute/unmute toggles
+  exitReason         → "completed", "skipped", or "abandoned-tab-close"
+
+  Plus: sessionId, video order, timestamps, survey responses (if completed)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DEPLOYMENT (FASTEST: RENDER)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Push to GitHub
+2. Go to render.com → New Web Service → Connect repo
+3. Build:     npm install && cd client && npm run build && cd ..
+   Start:     npm start
+   Environment: Node.js
+4. Deploy → get URL → share with participants
+
+(See DEPLOYMENT.md for Railway, Fly.io, VPS, Docker)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Videos won't load?
+    → Check URL is public YouTube Shorts
+    → Test: https://youtube.com/embed/VIDEO_ID
+
+  Port 3000 in use?
+    → PORT=8000 npm start
+
+  Database locked?
+    → Restart server or delete reelpulse.db
+
+  Can't export data?
+    → Wait 15 seconds (heartbeat updates timestamp)
+
+  Typeform not redirecting?
+    → Ensure HTTPS on production
+    → Check hidden field name = "session_id"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+KEY FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  README.md              Full overview & features
+  QUICKSTART.md          2-minute setup guide
+  DEPLOYMENT.md          Hosting options (Render, Railway, VPS)
+  API.md                 Full API reference
+  ANALYSIS_EXAMPLE.py    Python analysis script
+  PROJECT_SUMMARY.md     Architecture & tech stack
+  CHECKLIST.md           Pre-launch & testing checklist
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TECH STACK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Frontend   React 18, Vite, React Router
+  Backend    Node.js, Express
+  Database   SQLite (better-sqlite3)
+  Video      YouTube IFrame Player API
+  Hosting    Render, Railway, Fly.io, VPS, Docker
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ready? Start with:  npm install && npm run dev
+
+Questions? Read README.md or see documentation files above.
+
+Good luck with your study!

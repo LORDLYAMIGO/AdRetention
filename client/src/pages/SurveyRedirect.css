@@ -1,0 +1,59 @@
+.survey-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.survey-card {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+}
+
+.survey-card h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: #10b981;
+}
+
+.survey-card p {
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.survey-card a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.survey-card a:hover {
+  text-decoration: underline;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.text-sm {
+  font-size: 12px;
+  color: #6b7280;
+}
